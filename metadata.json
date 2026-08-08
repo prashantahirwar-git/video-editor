@@ -1,0 +1,6 @@
+{
+  "name": "ClipForge",
+  "description": "Full-featured online video editor app inspired by Clideo with multi-track timeline, text presets, audio tracks, filters, transitions, aspect ratio presets, and real-time video export.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

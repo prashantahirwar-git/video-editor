@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base Default Theme: Dark (Preserving existing #9fe870 accent and dark tones) */
+:root,
+.theme-dark,
+.dark {
+  --bg-app: #0b0c10;
+  --bg-surface: #141721;
+  --bg-surface-hover: #1f2434;
+  --bg-surface-elevated: #1a1e2d;
+  --border-color: #272d40;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --color-accent: #9fe870;
+  --color-accent-hover: #8ee05b;
+  --color-accent-text: #0f172a;
+  --color-canvas-backdrop: #0b0c10;
+}
+
+/* Light Theme */
+.theme-light,
+.light {
+  --bg-app: #f1f5f9;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f8fafc;
+  --bg-surface-elevated: #f8fafc;
+  --border-color: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --color-accent: #6366f1;
+  --color-accent-hover: #4f46e5;
+  --color-accent-text: #ffffff;
+  --color-canvas-backdrop: #f3f4f6;
+}
+
+/* Midnight Theme (Deep navy slate + vibrant purple accent) */
+.theme-midnight,
+.midnight {
+  --bg-app: #070a12;
+  --bg-surface: #0f172a;
+  --bg-surface-hover: #1e293b;
+  --bg-surface-elevated: #182238;
+  --border-color: #2a374e;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --color-accent: #a855f7;
+  --color-accent-hover: #9333ea;
+  --color-accent-text: #ffffff;
+  --color-canvas-backdrop: #070a12;
+}
+
+/* Sunset Theme (Warm dark amber + glowing orange accent) */
+.theme-sunset,
+.sunset {
+  --bg-app: #120a0f;
+  --bg-surface: #1e131b;
+  --bg-surface-hover: #2e1c2a;
+  --bg-surface-elevated: #281824;
+  --border-color: #3f263a;
+  --text-primary: #fff1f2;
+  --text-secondary: #fecdd3;
+  --text-muted: #9f1239;
+  --color-accent: #f97316;
+  --color-accent-hover: #ea580c;
+  --color-accent-text: #ffffff;
+  --color-canvas-backdrop: #120a0f;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  user-select: none;
+  overflow: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Dynamic theme helper classes */
+.bg-app { background-color: var(--bg-app); }
+.bg-surface { background-color: var(--bg-surface); }
+.bg-surface-elevated { background-color: var(--bg-surface-elevated); }
+.border-theme { border-color: var(--border-color); }
+.text-theme { color: var(--text-primary); }
+.text-theme-muted { color: var(--text-secondary); }
+.text-theme-dim { color: var(--text-muted); }
+.bg-theme-accent { background-color: var(--color-accent); }
+.text-theme-accent { color: var(--color-accent); }
+.text-theme-accent-contrast { color: var(--color-accent-text); }
+.bg-canvas-backdrop { background-color: var(--color-canvas-backdrop); }
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-app);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bg-surface-hover);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
